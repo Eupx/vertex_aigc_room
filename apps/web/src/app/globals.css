@@ -1,0 +1,187 @@
+﻿@import "tailwindcss";
+
+:root {
+  --bg-app: #090c11;
+  --bg-canvas: #0c1017;
+  --bg-surface: #12161e;
+  --bg-surface-2: #171c25;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-active: rgba(243, 179, 61, 0.75);
+
+  --text-primary: #f7f7f1;
+  --text-secondary: rgba(247, 247, 241, 0.68);
+  --text-muted: rgba(247, 247, 241, 0.4);
+
+  --accent-primary: #f3b33d;
+  --accent-secondary: #4fd7c5;
+  --accent-success: #27c280;
+  --accent-danger: #ef6464;
+
+  --background: var(--bg-app);
+  --foreground: var(--text-primary);
+  --font-sans:
+    var(--font-space-grotesk),
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "Noto Sans CJK SC",
+    "Source Han Sans SC",
+    "Segoe UI",
+    sans-serif;
+  --font-mono:
+    var(--font-ibm-plex-mono),
+    "SFMono-Regular",
+    "Cascadia Mono",
+    "Microsoft YaHei UI",
+    "Noto Sans Mono CJK SC",
+    monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(243, 179, 61, 0.12), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(79, 215, 197, 0.12), transparent 22%),
+    linear-gradient(180deg, #090c11 0%, #0b1016 100%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+textarea,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(243, 179, 61, 0.28);
+  color: white;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__pane {
+  background-color: var(--bg-canvas) !important;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.055) 1px, transparent 1px) !important;
+  background-size: 24px 24px !important;
+  touch-action: none !important;
+}
+
+.react-flow,
+.react-flow__renderer,
+.react-flow__viewport {
+  touch-action: none !important;
+}
+
+.react-flow__edge-path {
+  stroke: rgba(79, 215, 197, 0.68) !important;
+  stroke-width: 1.6 !important;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--accent-primary) !important;
+}
+
+.react-flow__handle {
+  width: 12px !important;
+  height: 12px !important;
+  background: #0f131a !important;
+  border-radius: 999px !important;
+}
+
+.react-flow__controls,
+.react-flow__minimap {
+  display: none !important;
+}
+
+.react-flow__selection {
+  background: rgba(243, 179, 61, 0.08) !important;
+  border: 1px solid rgba(243, 179, 61, 0.36) !important;
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(243, 179, 61, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(243, 179, 61, 0);
+  }
+}
+
+@keyframes flash-success {
+  0% {
+    box-shadow: 0 0 0 0 rgba(39, 194, 128, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(39, 194, 128, 0);
+  }
+}
+
+.node-running {
+  border-color: rgba(243, 179, 61, 0.8) !important;
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+.node-succeeded {
+  border-color: rgba(39, 194, 128, 0.9) !important;
+  animation: flash-success 0.6s ease;
+}
+
+.node-failed {
+  border-color: rgba(239, 100, 100, 0.9) !important;
+}
+
+button {
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid rgba(243, 179, 61, 0.8);
+  outline-offset: 2px;
+}

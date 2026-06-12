@@ -1,0 +1,30 @@
+{
+  "name": "aigc-room",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Local-first infinite canvas for multimodal AIGC workflows on Vertex AI.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:one-click": "powershell -ExecutionPolicy Bypass -File ./scripts/start-one-click.ps1",
+    "predev": "npm run build --workspace @aigc-room/shared",
+    "dev": "concurrently \"npm run dev --workspace @aigc-room/shared\" \"npm run dev --workspace web\" \"npm run dev --workspace api\" \"npm run dev --workspace worker\"",
+    "build": "npm run build --workspace @aigc-room/shared && npm run build --workspace api && npm run build --workspace worker && npm run build --workspace web",
+    "lint": "npm run build --workspace @aigc-room/shared && npm run lint --workspace @aigc-room/shared && npm run lint --workspace web && npm run lint --workspace api && npm run lint --workspace worker",
+    "test": "npm run build --workspace @aigc-room/shared && npm run test --workspace api && npm run test --workspace worker",
+    "db:generate": "npm run prisma:generate --workspace api",
+    "db:migrate": "npm run prisma:migrate --workspace api",
+    "db:deploy": "npm run prisma:deploy --workspace api",
+    "db:push": "npm run prisma:push --workspace api",
+    "db:seed": "npm run prisma:seed --workspace api",
+    "format": "npm run format --workspace web && npm run format --workspace api && npm run format --workspace worker"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,173 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum NodeType {
+  text
+  image
+  video
+  script
+  grid
+}
+
+enum JobKind {
+  text
+  image
+  video
+}
+
+enum JobStatus {
+  queued
+  running
+  succeeded
+  failed
+}
+
+model Project {
+  id          String         @id @default(uuid())
+  name        String
+  description String         @default("")
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  canvases    Canvas[]
+  mediaAssets MediaAsset[]
+  jobs        GenerationJob[]
+  usageEvents UsageEvent[]
+}
+
+model Canvas {
+  id          String          @id @default(uuid())
+  projectId   String
+  name        String
+  templateKey String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  project     Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  nodes       Node[]
+  edges       Edge[]
+  snapshots   Snapshot[]
+  jobs        GenerationJob[]
+}
+
+model Node {
+  id              String         @id @default(uuid())
+  canvasId        String
+  type            NodeType
+  positionX       Float
+  positionY       Float
+  width           Float?
+  height          Float?
+  title           String
+  prompt          String?
+  negativePrompt  String?
+  modelId         String?
+  mediaAssetId    String?
+  generationJobId String?
+  metadata        Json
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  canvas          Canvas         @relation(fields: [canvasId], references: [id], onDelete: Cascade)
+  mediaAsset      MediaAsset?    @relation(fields: [mediaAssetId], references: [id], onDelete: SetNull)
+  generationJob   GenerationJob? @relation(fields: [generationJobId], references: [id], onDelete: SetNull)
+  outgoingEdges   Edge[]         @relation("EdgeFrom")
+  incomingEdges   Edge[]         @relation("EdgeTo")
+}
+
+model Edge {
+  id         String   @id @default(uuid())
+  canvasId   String
+  sourceId   String
+  targetId   String
+  label      String?
+  createdAt  DateTime @default(now())
+  canvas     Canvas   @relation(fields: [canvasId], references: [id], onDelete: Cascade)
+  sourceNode Node     @relation("EdgeFrom", fields: [sourceId], references: [id], onDelete: Cascade)
+  targetNode Node     @relation("EdgeTo", fields: [targetId], references: [id], onDelete: Cascade)
+}
+
+model MediaAsset {
+  id              String          @id @default(uuid())
+  projectId       String
+  kind            String
+  originalName    String
+  mimeType        String
+  sizeBytes       BigInt
+  localPath       String
+  publicUrl       String?
+  thumbnailPath   String?
+  durationSeconds Float?
+  width           Int?
+  height          Int?
+  syncedToGcs     Boolean         @default(false)
+  gcsUri          String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  project         Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  nodes           Node[]
+  sourceJobs      GenerationJob[]
+  outputJobs      GenerationJob[] @relation("JobOutputAsset")
+}
+
+model GenerationJob {
+  id               String       @id @default(uuid())
+  projectId        String
+  canvasId         String
+  kind             JobKind
+  status           JobStatus    @default(queued)
+  modelId          String
+  providerModel    String
+  prompt           String
+  negativePrompt   String?
+  aspectRatio      String?
+  width            Int?
+  height           Int?
+  durationSeconds  Float?
+  sampleCount      Int          @default(1)
+  includeAudio     Boolean      @default(true)
+  sourceNodeId     String?
+  imageAssetId     String?
+  outputAssetId    String?
+  estimatedCostUsd Decimal?     @db.Decimal(10, 4)
+  billingCostUsd   Decimal?     @db.Decimal(10, 4)
+  errorMessage     String?
+  metadata         Json
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  completedAt      DateTime?
+  project          Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  canvas           Canvas       @relation(fields: [canvasId], references: [id], onDelete: Cascade)
+  imageAsset       MediaAsset?  @relation(fields: [imageAssetId], references: [id], onDelete: SetNull)
+  outputAsset      MediaAsset?  @relation("JobOutputAsset", fields: [outputAssetId], references: [id], onDelete: SetNull)
+  nodes            Node[]
+  usageEvents      UsageEvent[]
+}
+
+model UsageEvent {
+  id               String         @id @default(uuid())
+  projectId        String
+  generationJobId  String?
+  modelId          String
+  category         String
+  units            Float
+  unitLabel        String
+  estimatedCostUsd Decimal        @db.Decimal(10, 4)
+  billingCostUsd   Decimal?       @db.Decimal(10, 4)
+  notes            String?
+  createdAt        DateTime       @default(now())
+  project          Project        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  generationJob    GenerationJob? @relation(fields: [generationJobId], references: [id], onDelete: SetNull)
+}
+
+model Snapshot {
+  id        String   @id @default(uuid())
+  canvasId  String
+  name      String
+  payload   Json
+  createdAt DateTime @default(now())
+  canvas    Canvas   @relation(fields: [canvasId], references: [id], onDelete: Cascade)
+}

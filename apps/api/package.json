@@ -1,0 +1,46 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsup src/server.ts --format esm",
+    "start": "node dist/server.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --import tsx src/**/*.test.ts",
+    "prisma:generate": "prisma generate --schema ../../prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema ../../prisma/schema.prisma",
+    "prisma:deploy": "node ../../scripts/run-prisma.mjs migrate deploy --schema ../../prisma/schema.prisma",
+    "prisma:push": "node ../../scripts/run-prisma.mjs db push --schema ../../prisma/schema.prisma --accept-data-loss",
+    "prisma:seed": "tsx src/seed.ts",
+    "format": "prettier --check \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "@aigc-room/shared": "0.1.0",
+    "@fastify/cors": "^11.1.0",
+    "@fastify/multipart": "^9.2.1",
+    "@google-cloud/billing-budgets": "^6.1.1",
+    "@google-cloud/storage": "^7.17.2",
+    "@prisma/client": "^6.7.0",
+    "@types/archiver": "^7.0.0",
+    "archiver": "^8.0.0",
+    "bullmq": "^5.61.0",
+    "dotenv": "^17.2.3",
+    "fastify": "^5.6.1",
+    "google-auth-library": "^10.4.1",
+    "mime-types": "^3.0.1",
+    "nanoid": "^5.1.6",
+    "pino-pretty": "^13.1.2",
+    "sharp": "^0.34.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/mime-types": "^3.0.1",
+    "prettier": "^3.6.2",
+    "prisma": "^6.7.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

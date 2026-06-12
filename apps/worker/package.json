@@ -1,0 +1,32 @@
+{
+  "name": "worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/worker.ts",
+    "build": "tsup src/worker.ts --format esm",
+    "start": "node dist/worker.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test --import tsx src/**/*.test.ts",
+    "format": "prettier --check \"src/**/*.ts\""
+  },
+  "dependencies": {
+    "@aigc-room/shared": "0.1.0",
+    "@google-cloud/storage": "^7.17.2",
+    "@prisma/client": "^6.7.0",
+    "bullmq": "^5.61.0",
+    "dotenv": "^17.2.3",
+    "google-auth-library": "^10.4.1",
+    "mime-types": "^3.0.1",
+    "nanoid": "^5.1.6",
+    "sharp": "^0.34.4",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
